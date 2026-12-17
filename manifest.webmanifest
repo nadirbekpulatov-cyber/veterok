@@ -1,0 +1,10 @@
+{
+  "name": "Ветерок",
+  "short_name": "Ветерок",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#D6EEF2",
+  "theme_color": "#D6EEF2",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

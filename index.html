@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#D6EEF2">
+<title>Ветерок</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-screen="home">
+<main>
+  <div id="stage"></div>
+
+  <p id="caption" role="status" aria-live="polite" hidden></p>
+  <div id="dots" aria-hidden="true" hidden></div>
+
+  <button id="play" type="button" aria-label="Играть"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38,28 L74,50 L38,72 Z" fill="#0C3A4E"/></svg></button>
+  <button id="again" type="button" aria-label="Готово"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28,52 L44,67 L73,34" fill="none" stroke="#0C3A4E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="adults" type="button">Для взрослых</button>
+
+  <button id="exit" type="button" aria-label="Выход (удерживайте)">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle class="track" cx="28" cy="28" r="24"/><circle class="ring" cx="28" cy="28" r="24"/><path d="M19,19 L37,37 M37,19 L19,37" stroke="#0C3A4E" stroke-width="5" stroke-linecap="round"/></svg>
+  </button>
+
+  <div id="rotate" aria-live="polite">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g class="phone"><rect x="40" y="18" width="40" height="84" rx="8" fill="#FFFFFF" stroke="#0C3A4E" stroke-width="6"/><circle cx="60" cy="90" r="4" fill="#0C3A4E"/></g><path d="M15,34 A52,52 0 0 1 105,34 M105,34 l1.4,-16 M105,34 l-14.5,-6.8" fill="none" stroke="#FFC83D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p id="rotateText">Поверните устройство горизонтально</p>
+  </div>
+
+  <div id="gate" class="overlay" hidden role="dialog" aria-modal="true">
+    <form id="gateForm" class="card">
+      <p id="gateQ"></p>
+      <input id="gateA" inputmode="numeric" autocomplete="off" aria-labelledby="gateQ">
+      <p id="gateErr" class="err" role="alert"></p>
+      <div class="acts"><button type="submit" class="primary">Войти</button><button type="button" id="gateCancel" class="quiet">×</button></div>
+    </form>
+  </div>
+
+  <section id="panel" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <div class="sheet">
+      <header><h2 id="panelTitle">Для взрослых</h2><button id="panelClose" type="button">Закрыть</button></header>
+      <div id="panelBody"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
